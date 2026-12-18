@@ -14,8 +14,9 @@ from src.evaluation.test_cases import QUICK_IDS, RETRIEVAL_CASES, build_cases
 
 
 def normalize(text: str) -> str:
-    """Lower-case and remove thousands separators (1,250,000 -> 1250000)."""
-    return re.sub(r"(?<=\d),(?=\d)", "", (text or "").lower())
+    """Lower-case and remove thousands separators: 1,250,000 / 1 250 000 / 1\u202f250\u202f000 -> 1250000."""
+    text = (text or "").lower()
+    return re.sub(r"(?<=\d)[,\u202f\u00a0\u2009 ](?=\d{3}(?!\d))", "", text)
 
 
 def _match(norm: str, pattern: str) -> bool:
