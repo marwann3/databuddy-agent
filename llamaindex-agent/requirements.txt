@@ -1,0 +1,12 @@
+llama-index-core>=0.14.25,<0.15
+llama-index-llms-openai-like
+llama-index-embeddings-huggingface>=0.8,<0.9
+llama-index-vector-stores-chroma>=0.6,<0.7
+llama-index-tools-mcp>=0.6,<0.7
+mcp>=2.0
+llama-index-utils-workflow>=0.11,<0.12
+chromadb
+pandas
+numpy
+matplotlib
+python-dotenv
