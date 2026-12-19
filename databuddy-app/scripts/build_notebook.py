@@ -31,7 +31,7 @@ def writefile(rel: str) -> None:
 md("""
 # DataBuddy Team: a multi-agent data analyst with LlamaIndex
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/databuddy_multi_agent.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/marwann3/databuddy-agent/blob/main/databuddy-app/databuddy_multi_agent.ipynb)
 
 DataBuddy v1 was **one agent with five data tools**. This notebook grows it into a **team**: the same use case
 (business users asking questions about a sales CSV), now with **RAG**, **ticket management**, a **supervisor** version,

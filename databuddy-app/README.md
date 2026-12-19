@@ -1,6 +1,6 @@
 # DataBuddy App: a Multi-Agent Data Analyst (LlamaIndex + Streamlit)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/marwann3/databuddy-agent/blob/main/databuddy_multi_agent.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/marwann3/databuddy-agent/blob/main/databuddy-app/databuddy_multi_agent.ipynb)
 
 A team of agents that answers questions about a sales CSV by **calling tools instead of guessing numbers**. It combines the three stages of the repository (LlamaIndex agent, supervisor, swarm) into one project with **RAG**, **ticket management** and three ways to organise the agents: **single agent**, **supervisor** and **swarm**, compared with an automatic **evaluation**. Built with **LlamaIndex** `AgentWorkflow`, **Chroma** and an open-weight LLM (`gpt-oss-120b`) served by the **Groq** free tier.
 
