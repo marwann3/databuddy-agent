@@ -39,11 +39,19 @@ class Trace:
                 self.tool_calls.append((who, ev.tool_name, ev.tool_kwargs))
 
 
-async def run_workflow(workflow, message: str, ctx=None, trace: Trace = None, agent_label: str = None) -> str:
-    """Run a workflow, stream its events into the trace, and return the final text."""
+async def run_workflow(workflow, message: str, ctx=None, trace: Trace = None, agent_label: str = None,
+                       history=None) -> str:
+    """Run a workflow, stream its events into the trace, and return the final text.
+
+    `history` is a list of ChatMessage with the earlier turns. It is passed explicitly because the
+    memory stored inside the Context was not reliable across runs. The Context is still passed so a
+    swarm remembers which agent is active.
+    """
     kwargs = {"user_msg": message}
     if ctx is not None:
         kwargs["ctx"] = ctx
+    if history:
+        kwargs["chat_history"] = list(history)
     handler = workflow.run(**kwargs)
     async for ev in handler.stream_events():
         if trace is not None:
@@ -86,16 +94,22 @@ class Team:
         self.name, self.workflow, self.trace = name, workflow, trace
         self._Context = Context
         self.ctx = Context(workflow)
+        self.history = []     # earlier turns as ChatMessage objects
 
     def new_conversation(self) -> None:
         """Forget the conversation (and, for a swarm, who the active agent is)."""
         self.ctx = self._Context(self.workflow)
+        self.history = []
 
     async def ask(self, question: str) -> Result:
         self.trace.reset()
         start, error, answer = time.perf_counter(), "", ""
         try:
-            answer = await run_workflow(self.workflow, question, self.ctx, self.trace)
+            answer = await run_workflow(self.workflow, question, self.ctx, self.trace, history=self.history)
+            from llama_index.core.llms import ChatMessage
+
+            self.history.append(ChatMessage(role="user", content=question))
+            self.history.append(ChatMessage(role="assistant", content=answer))
         except Exception as e:  # rate limits, loops (max iterations), network...
             error = f"{type(e).__name__}: {e}"
             answer = f"[stopped because of an error] {error}"
