@@ -39,7 +39,7 @@ Role and goal; schema injected; never invent numbers; use the knowledge base and
 ## 5. Implementation with LlamaIndex
 - `OpenAILike` connects to Groq. `FunctionTool`, `QueryEngineTool` and a `ToolSpec` wrap the tools (the data tools are also served over **MCP**).
 - **RAG:** `SimpleDirectoryReader` -> `SentenceSplitter` -> embeddings (`BAAI/bge-small-en-v1.5`) -> Chroma -> `VectorStoreIndex` -> retriever and query engine, checked with `FaithfulnessEvaluator`.
-- `AgentWorkflow` runs the agent loop; `Context` gives memory across questions.
+- `AgentWorkflow` runs the agent loop; passing `chat_history` gives memory across questions.
 - A custom `Workflow` (steps, events, state) validates ticket requests without an LLM.
 
 ## Run it in Google Colab
