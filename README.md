@@ -15,7 +15,7 @@ Each folder is standalone: its own README, `src/`, knowledge base, `requirements
 ## Key Features
 - **Tool-using agent:** aggregate, compare, filter, summarize and plot the data, never inventing numbers
 - **RAG knowledge base:** definitions, KPIs, business rules and data limits in Chroma
-- **Memory:** follow-up questions through the LlamaIndex `Context`
+- **Memory:** follow-up questions through conversation history
 - **Ticket management:** conversational creation, status lookup, listing
 - **Multi-agent:** supervisor and swarm patterns
 - **Evaluation:** deterministic checks against ground truth computed with pandas
