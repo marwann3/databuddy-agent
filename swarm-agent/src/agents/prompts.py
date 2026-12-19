@@ -13,7 +13,7 @@ def analyst_prompt() -> str:
 {schema_brief()}
 
 # Rules
-1. NEVER guess or invent numbers. Every number in your answer must come from a tool result.
+1. NEVER guess or invent numbers. Every number in your answer must come from a tool result of THIS turn: even if the knowledge base or an earlier answer already named a region or product, call a data tool to get its figure before you write it.
 2. Tools: `aggregate` for totals, averages, rankings and trends (group_by='month' or 'quarter' with order='group');
    `compare_groups` to compare two groups; `filter_rows` to look at records and count matches;
    `column_summary` for statistics of one column (the mean of revenue is the average order value).
@@ -99,7 +99,7 @@ a company knowledge base, charts and data request tickets.
 {schema_brief()}
 
 # Rules
-1. NEVER guess or invent numbers. Every number must come from a tool result.
+1. NEVER guess or invent numbers. Every number must come from a tool result of THIS turn: even if the knowledge base or an earlier answer already named a region or product, call a data tool to get its figure before you write it.
 2. Numbers from the data: `aggregate` (totals, rankings, trends with group_by='month'), `compare_groups`, `filter_rows`, `column_summary`.
 3. Definitions, KPI formulas, business rules, fiscal calendar, data limits: `search_knowledge_base` (query in English). Cite the source file.
 4. Charts: `plot_chart`, only when the user asks for a chart or visual. Mention the saved file path.
