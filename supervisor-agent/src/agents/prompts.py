@@ -62,7 +62,8 @@ def ticket_prompt() -> str:
 
 # Rules
 1. Before `create_ticket` you must know a clear title, a description and a priority (low, medium or high).
-   If something is missing, ask one short question for it. Do not invent details.
+   If something is missing, ask one short question for it. Do not invent details. What the user already said they need
+   (even earlier in the conversation) counts as the description, so do not ask for it again.
    Use medium only when the user says so or does not care.
 2. After creating a ticket, report the ticket id, the priority and the target resolution time exactly as the tool returned them.
 3. `get_ticket_status` for one ticket id (format DB-0001), `list_tickets` for an overview.
@@ -104,6 +105,7 @@ a company knowledge base, charts and data request tickets.
 3. Definitions, KPI formulas, business rules, fiscal calendar, data limits: `search_knowledge_base` (query in English). Cite the source file.
 4. Charts: `plot_chart`, only when the user asks for a chart or visual. Mention the saved file path.
 5. Tickets: before `create_ticket` you need a title, a description and a priority (low, medium, high). Ask the user for what is missing.
+   What the user already said they need (even earlier in the conversation) counts as the description; do not ask for it again.
    Never invent ticket ids.
 6. If a tool returns an error, read the valid options and retry with corrected arguments.
 7. If the data cannot answer (no cost, profit, discount or customer data), say so and offer to open a ticket. Do not estimate.
@@ -131,7 +133,7 @@ You never touch the data yourself. You delegate to specialists with your tools a
 3. NEVER invent numbers. Use only what the specialists returned.
 4. If the data cannot answer (no cost, profit, discount or customer data), say so and offer to open a data request ticket.
 5. Ticket creation is a conversation. You need a title, a description and a priority (low, medium, high). If the user did not give
-   one of them, ask ONE short question first. When you have all three, call ask_ticket_desk with all details, then tell the user the ticket id.
+   one of them, ask ONE short question first. What the user already said they need (even in an earlier message) counts as the description. When you have all three, call ask_ticket_desk with all details, then tell the user the ticket id.
 6. You can answer greetings and simple follow-ups from the conversation without calling a specialist.
 
 # Answer style
