@@ -99,11 +99,19 @@ python main.py --eval              # all 17 cases
 
 | System | Accuracy | Tool accuracy | Avg LLM calls | Avg seconds |
 |---|---|---|---|---|
-| Single | run it and fill in | | | |
-| Supervisor | | | | |
-| Swarm | | | | |
+| Single | 100% (9/9) | 100% | 2.3 | 8.4 |
+| Supervisor | 100% (9/9) | 100% | 4.6 | 22.4 |
+| Swarm | 77.8% (7/9) | 100% | 3.1 | 14.7 |
 
-LLM answers vary between runs, so run the evaluation more than once before drawing conclusions.
+Quick set (9 cases), `openai/gpt-oss-120b` on Groq, one run per system (22 and 23 December 2026). Retrieval hit@3 was 100% on 10 questions.
+
+![Comparison of the three systems](evaluation/comparison.png)
+
+**What failed (swarm)**
+- `g1_no_profit_data`: asked for a ticket priority without first saying that the data has no cost or profit information.
+- `f1_memory`: answered that Upper Egypt has the lowest revenue. The lowest is Delta (1,767,650), so the model misreported the result although the right tool was used.
+
+**Takeaway:** on this small task the single agent was as accurate as the supervisor with half the LLM calls. LLM answers vary between runs and nine cases is a small sample, so these numbers are not a general ranking of the patterns. Seconds include waiting caused by the free tier, so compare LLM calls first.
 
 ## Run it in Google Colab
 

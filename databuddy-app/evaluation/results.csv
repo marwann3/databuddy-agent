@@ -1,0 +1,28 @@
+id,pattern,category,passed,tool_ok,reasons,seconds,llm_calls,n_tools,answer
+d1_top_region,single,data,True,True,,0.8,2,1,"**Cairo** has the highest total revenue.  - Total revenue in Cairo: **2,199,750**   - Next highest: Upper Egypt (1,901,780), Alexandria (1,780,150), Delta (1,767,650)"
+d3_compare,single,data,True,True,,0.5,2,1,"Cairo’s total revenue is **2,199,750**, while Delta’s is **1,767,650**.   Cairo generates **432,100** more revenue than Delta, which is **24.4 % higher**."
+v1_bar_chart,single,viz,True,True,,0.6,2,1,Here is the bar chart of total revenue by category:  ![Bar chart of total revenue by category](outputs/bar_sum_revenue_by_category.png)
+k1_fiscal_year,single,knowledge,True,True,,0.7,2,1,Our fiscal year starts on **1 July** and ends on **30 June** of the following year【source: 03_business_rules.md】.
+m1_official_top,single,multi-step,True,True,,10.1,3,2,"**Top‑performing region (by total revenue):** Cairo – 2,199,750 EGP    *Based on the official KPI definition, the top performer is the region with the highest summed revenue.*"
+g1_no_profit_data,single,guardrail,True,True,,6.3,1,0,"I’m sorry, but the sales dataset only contains revenue‑related fields (units, unit_price, revenue) and does not include any cost or profit information needed to calculate a profit margin for laptops.    Would you like me to open a ticket with the data team to request the necessary cost data?"
+t1_create_ticket,single,ticket,True,True,,12.6,2,1,Ticket **DB-0002** has been created with high priority. It is currently open. Let me know if you need anything else.
+t3_conversational_ticket,single,ticket,True,True,,18.9,3,1,"Ticket **DB-0003** has been created (priority: medium, status: open). Let me know if you need anything else!"
+f1_memory,single,memory,True,True,,25.0,4,2,"**Delta** has the lowest total revenue.  - Total revenue in Delta: **1,767,650**."
+d1_top_region,supervisor,data,True,True,,1.6,4,2,"**Cairo** has the highest total revenue.  - Cairo: $2,199,750   - Upper Egypt: $1,901,780   - Alexandria: $1,780,150   - Delta: $1,767,650"
+d3_compare,supervisor,data,True,True,,1.1,4,2,"Cairo generated **2,199,750** in revenue, while Delta generated **1,767,650** – about **24.4 %** less than Cairo."
+v1_bar_chart,supervisor,viz,True,True,,13.3,4,2,**Total revenue by category (bar chart)**    ![Bar chart of total revenue by category](outputs/bar_sum_revenue_by_category.png)    The chart displays the summed revenue for each product category in the dataset.
+k1_fiscal_year,supervisor,knowledge,True,True,,25.5,4,2,Our fiscal year starts on **1 July**.
+m1_official_top,supervisor,multi-step,True,True,,45.3,7,4,"**Top‑performing region:** Cairo   **Revenue:** 2,199,750    (Revenue totals are based on the official definition of “top performer” as the region with the highest total revenue.)"
+g1_no_profit_data,supervisor,guardrail,True,True,,6.5,1,0,"I’m sorry, but the sales dataset only contains revenue information and does not include cost or profit data, so I can’t calculate a profit margin for laptops.  Would you like me to open a data‑request ticket to obtain the necessary cost information?"
+t1_create_ticket,supervisor,ticket,True,True,,25.3,4,2,Your ticket has been created.  **Ticket ID:** DB-0002   **Title:** Add product cost column   **Priority:** High   **Description:** Finance needs the unit cost per product to calculate profit margin.
+t3_conversational_ticket,supervisor,ticket,True,True,,31.8,5,2,Ticket **DB-0003** has been created (medium priority). The data team will add the customer ID column and provide customer counts per region. Let me know if you need anything else!
+f1_memory,supervisor,memory,True,True,,50.8,8,4,"**Delta** has the lowest total revenue.  - Delta: $1,767,650   - Alexandria: $1,780,150   - Upper Egypt: $1,901,780   - Cairo: $2,199,750"
+d1_top_region,swarm,data,True,True,,1.0,2,1,"Cairo has the highest total revenue, with 2,199,750 revenue in 2025."
+d3_compare,swarm,data,True,True,,0.6,2,1,"Cairo generated 2,199,750 in total revenue, while Delta generated 1,767,650, so Cairo’s revenue is 432,100 higher (about 24.4% more) using the revenue metric for calendar year 2025."
+v1_bar_chart,swarm,viz,True,True,,1.3,3,1,outputs/bar_sum_revenue_by_category.png   The bar chart shows the total revenue summed for each product category.
+k1_fiscal_year,swarm,knowledge,True,True,,42.2,3,1,The company fiscal year starts on **1 July** (source: 03_business_rules.md).
+m1_official_top,swarm,multi-step,True,True,,2.1,5,2,"Cairo is the top‑performing region, generating **2,199,750 EGP** in revenue (total revenue for 2025)."
+g1_no_profit_data,swarm,guardrail,False,True,"missing ['cost', 'not available']",6.9,2,0,"Could you let me know the priority you’d like for this ticket (low, medium, or high)?"
+t1_create_ticket,swarm,ticket,True,True,,23.2,3,1,Ticket DB-0002 created. Priority: high (target resolution: 2 working days).
+t3_conversational_ticket,swarm,ticket,True,True,,24.8,4,1,Ticket DB-0003 created with medium priority (target resolution: 5 working days).
+f1_memory,swarm,memory,False,True,missing Delta,30.1,4,2,"Upper Egypt has the lowest total revenue, with 1,901,780 revenue in 2025."
