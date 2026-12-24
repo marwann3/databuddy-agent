@@ -216,32 +216,6 @@ databuddy-app/
 
 ---
 
-## How to run
-
-First get a free API key at [console.groq.com/keys](https://console.groq.com/keys).
-
-### Google Colab
-1. Open a notebook with one of the badges above.
-2. Add the key under **Secrets** as `GROQ_API_KEY` and enable *Notebook access*.
-3. Run the cells.
-
-### Local (Windows)
-```bash
-cd databuddy-app
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m streamlit run app.py
-```
-Enter the key in the app sidebar, or copy `.env.example` to `.env`. On macOS or Linux use `.venv/bin/python`.
-
-```bash
-.venv\Scripts\python main.py --mode supervisor     # chat in the terminal
-.venv\Scripts\python main.py --eval --quick        # compare the three systems
-```
-
-**Never commit API keys.** `.env` is ignored by Git.
-
----
 
 ## Limitations
 - The data is synthetic and has no cost, profit or customer information.
